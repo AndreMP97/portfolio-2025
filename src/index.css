@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@source not "../docs";
 @plugin "tailwind-scrollbar";
 
 /* Great Vibes - 400 */
