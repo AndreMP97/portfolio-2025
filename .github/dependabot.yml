@@ -6,6 +6,11 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # These only work together when they share the same major version
+      rsbuild:
+        applies-to: version-updates
+        patterns:
+          - "@rsbuild/*"
       # One pull request a week instead of one per package
       minor-and-patch:
         applies-to: version-updates
@@ -21,6 +26,9 @@ updates:
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
       - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Keep in line with the Node.js version in .nvmrc
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
