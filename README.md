@@ -27,3 +27,17 @@ Preview the production build locally:
 ```bash
 pnpm preview
 ```
+
+## Updating dependencies
+
+Dependabot opens one grouped pull request a week for minor and patch updates, and separate ones for major versions. To check for known vulnerabilities locally:
+
+```bash
+pnpm audit
+```
+
+The Node.js version is set in `.nvmrc` and the pnpm version in `packageManager` in `package.json`. The GitHub workflows read both from there.
+
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). This needs **Settings > Pages > Source** set to **GitHub Actions**.

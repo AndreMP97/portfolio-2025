@@ -1,3 +1,10 @@
-onlyBuiltDependencies:
-  - "@tailwindcss/oxide"
-  - core-js
+allowBuilds:
+  core-js: true
+  esbuild: true
+
+# svgo 3 (used by @rsbuild/plugin-svgr) still asks for vulnerable versions of
+# css-what and domutils. css-select 7 brings in the patched domutils.
+# Remove these once @svgr/plugin-svgo ships with a patched svgo.
+overrides:
+  "svgo@3>css-select": ^7.0.0
+  "svgo@3>css-what": ^8.1.0
