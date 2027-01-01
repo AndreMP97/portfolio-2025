@@ -25,7 +25,7 @@
   "dependencies": {
     "framer-motion": "^12.43.0",
     "hamburger-react": "^2.5.2",
-    "nanoid": "^5.1.16",
+    "nanoid": "^6.0.2",
     "npm-check-updates": "^23.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
