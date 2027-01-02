@@ -1,5 +1,8 @@
+// Framer-motion
+import { useMotionValueEvent, useScroll } from "framer-motion";
+
 // React
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // Config
 import { sectionsConfig } from "config/sections";
@@ -42,19 +45,22 @@ const getActiveSection = (): string | undefined => {
  */
 export const useActiveSection = () => {
   const [activeSection, setActiveSection] = useState<string>();
+  const { scrollY } = useScroll();
+
+  const handleChange = useCallback(
+    () => setActiveSection(getActiveSection()),
+    [],
+  );
+
+  // Framer-motion reads the page once per frame, before anything moves
+  useMotionValueEvent(scrollY, "change", handleChange);
 
   useEffect(() => {
-    const handleScroll = () => setActiveSection(getActiveSection());
+    handleChange();
+    window.addEventListener("resize", handleChange);
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, []);
+    return () => window.removeEventListener("resize", handleChange);
+  }, [handleChange]);
 
   return { activeSection };
 };

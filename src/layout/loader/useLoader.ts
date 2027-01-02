@@ -22,6 +22,7 @@ export const useLoader = () => {
 
   const hasLogoLanded = useLoadingStore((store) => store.hasLogoLanded);
   const isLoading = useLoadingStore((store) => store.isLoading);
+  const isPageReady = useLoadingStore((store) => store.isPageReady);
   const setHasLogoLanded = useLoadingStore((store) => store.setHasLogoLanded);
 
   const signatureRef = useRef<HTMLDivElement>(null);
@@ -67,6 +68,11 @@ export const useLoader = () => {
     [isTablet],
   );
 
+  const seamAnimate = useMemo(() => {
+    if (!isLoading) return "leave";
+    return isPageReady ? "visible" : "hidden";
+  }, [isLoading, isPageReady]);
+
   // When loading ends, the signature flies to the navbar logo
   useEffect(() => {
     if (isLoading) return;
@@ -84,11 +90,12 @@ export const useLoader = () => {
     flight,
     handleFlightComplete: () => setHasLogoLanded(true),
     hideLoader: hasLogoLanded || shouldReduceMotion,
+    isPageReady,
     leftPanelAnimate,
     leftPanelClass,
     rightPanelAnimate,
     rightPanelClass,
-    seamAnimate: isLoading ? "visible" : "leave",
+    seamAnimate,
     seamClasses,
     signatureRef,
   };

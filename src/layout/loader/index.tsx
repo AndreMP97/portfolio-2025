@@ -23,6 +23,7 @@ export const Loader: React.FC = () => {
     flight,
     handleFlightComplete,
     hideLoader,
+    isPageReady,
     leftPanelClass,
     leftPanelAnimate,
     rightPanelAnimate,
@@ -100,12 +101,16 @@ export const Loader: React.FC = () => {
         <motion.div
           ref={signatureRef}
           animate={flight}
-          className="w-47.5"
+          className="w-47.5 will-change-transform"
           initial={{ rotate: SIGNATURE_ROTATION }}
           onAnimationComplete={handleFlightComplete}
         >
-          <motion.div animate="hop" variants={signatureVariants}>
-            <Signature isDrawn />
+          <motion.div
+            animate={isPageReady ? "hop" : undefined}
+            className="will-change-transform"
+            variants={signatureVariants}
+          >
+            <Signature isDrawn isPaused={!isPageReady} />
           </motion.div>
         </motion.div>
       </div>

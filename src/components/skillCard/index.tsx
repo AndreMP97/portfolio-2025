@@ -53,7 +53,7 @@ export const SkillCard: React.FC<TSkillCardProps> = ({
   tags,
   title,
 }) => {
-  const { animateIcon } = useIconAnimation(iconName);
+  const { iconHoverProps } = useIconAnimation(iconName);
 
   return (
     <motion.div
@@ -62,7 +62,7 @@ export const SkillCard: React.FC<TSkillCardProps> = ({
           ? "bg-linear-120/srgb from-[#153050]/53 to-transparent to-60% p-5 motion-safe:hover:scale-[1.02] md:p-7"
           : "p-4 hover:shadow-[0_16px_28px_#0006] motion-safe:hover:-translate-y-1.5 md:p-5.5"
       }`}
-      onPointerEnter={animateIcon}
+      {...iconHoverProps}
       whileHover="hover"
     >
       {isFeatured && (

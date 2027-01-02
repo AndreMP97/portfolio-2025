@@ -33,7 +33,7 @@ export const NavLink: React.FC<TNavLinkProps> = ({
       className={`hover:text-aqua-mint focus-ring relative block px-3 py-2.5 text-lg leading-normal font-medium transition-colors ${isActive ? "text-aqua-mint" : "text-white"}`}
       href={`#${id}`}
     >
-      {label}
+      <span className="click-target block">{label}</span>
       {isActive && (
         <motion.span
           layoutId="nav-link-underline"

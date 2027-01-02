@@ -5,13 +5,14 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "components/externalLink";
 import { IconTile } from "components/iconTile";
 import { TagList } from "components/tagList";
+import { TimelineMarker } from "components/timelineMarker";
 
 // Constants
 import { experienceCardAnimations } from "./constants";
 
 // Hooks
 import { useIconAnimation } from "hooks/useIconAnimation";
-import { useExperienceCard } from "./useExperienceCard";
+import { useSectionInView } from "hooks/useSectionInView";
 
 export type TExperienceCardProps = {
   /**
@@ -92,15 +93,8 @@ export const ExperienceCard: React.FC<TExperienceCardProps> = ({
   startDate,
   tags,
 }) => {
-  const {
-    connectorProgress,
-    connectorRef,
-    dotRef,
-    isDotLit,
-    motionProps,
-    ref,
-  } = useExperienceCard();
-  const { animateIcon } = useIconAnimation("IoBriefcase");
+  const { motionProps, ref } = useSectionInView<HTMLLIElement>();
+  const { iconHoverProps } = useIconAnimation("IoBriefcase");
 
   const companyLink = (
     <ExternalLink
@@ -117,30 +111,7 @@ export const ExperienceCard: React.FC<TExperienceCardProps> = ({
       {...motionProps}
       className="group/item relative pb-7 pl-7.5 last:pb-0 md:grid md:grid-cols-[190px_1fr] md:gap-14 md:pl-0"
     >
-      {/* Timeline connector, from the middle of this dot to the next one */}
-      <span
-        ref={connectorRef}
-        aria-hidden="true"
-        className="bg-aqua-mint/20 absolute top-[13px] left-[7px] h-full w-0.5 group-last/item:hidden md:top-[49px] md:left-[213px]"
-      >
-        <motion.span
-          style={{ scaleY: connectorProgress }}
-          className="bg-aqua-mint block h-full origin-top shadow-[0_0_10px_#64ffda99]"
-        />
-      </span>
-
-      {/* Timeline dot */}
-      <motion.span
-        ref={dotRef}
-        aria-hidden="true"
-        animate={{ scale: isDotLit ? [1, 1.5, 1] : 1 }}
-        transition={{ duration: 0.5 }}
-        className={`absolute top-[5px] left-0 h-4 w-4 rounded-full border-2 transition-[background-color,border-color,box-shadow] duration-300 md:top-[41px] md:left-[206px] ${isDotLit ? "border-aqua-mint" : "border-aqua-mint/60"} ${isCurrent ? "bg-aqua-mint shadow-[0_0_0_6px_#64ffda26]" : "bg-navy-blue group-hover/item:bg-aqua-mint group-hover/item:shadow-[0_0_0_6px_#64ffda26]"}`}
-      >
-        {isDotLit && (
-          <span className="bg-aqua-mint absolute inset-[3px] rounded-full" />
-        )}
-      </motion.span>
+      <TimelineMarker isCurrent={isCurrent} />
 
       <motion.p
         variants={experienceCardAnimations.date}
@@ -150,7 +121,7 @@ export const ExperienceCard: React.FC<TExperienceCardProps> = ({
       </motion.p>
 
       <motion.article
-        onPointerEnter={animateIcon}
+        {...iconHoverProps}
         variants={experienceCardAnimations.card}
         className={`group border-l-aqua-mint bg-midnight-navy hover:border-aqua-mint before:bg-aqua-mint/33 group-hover/item:before:bg-aqua-mint relative rounded-[10px] border border-l-2 p-4.5 shadow-[0_10px_18px_#0003] transition-colors duration-300 before:absolute before:top-[47px] before:right-full before:mr-0.5 before:hidden before:h-0.5 before:w-5.5 before:transition-colors md:px-7 md:py-6 md:before:block ${isCurrent ? "border-aqua-mint/33 bg-linear-120/srgb from-[#153050]/53 to-transparent to-60%" : "border-space-blue"}`}
       >
