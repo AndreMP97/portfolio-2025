@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const iconsDir = path.join(__dirname, "../assets/icons");
-const outputDir = path.join(__dirname, "../components/Icon");
+const outputDir = path.join(__dirname, "../components/icon");
 
 const toCamelCase = (str: string): string => {
   return str.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
@@ -101,8 +101,8 @@ export const Icon: React.FC<TIconProps> = ({
     console.log(`✅ Generated Icon component with ${iconNames.length} icons:`);
     console.log(iconNames.join(", "));
     console.log("\nFiles generated:");
-    console.log("- src/components/Icon/types.ts");
-    console.log("- src/components/Icon/index.tsx");
+    console.log("- src/components/icon/types.ts");
+    console.log("- src/components/icon/index.tsx");
   } catch (error) {
     console.error("❌ Error generating icons:", error);
   }

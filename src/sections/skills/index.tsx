@@ -6,7 +6,6 @@ import { SkillCard } from "components/skillCard";
 
 // Constants
 import { skillsAnimations } from "./constants";
-import { hoverInteraction } from "utils/animations";
 
 // Data
 import { skillsData } from "data/skills";
@@ -15,25 +14,24 @@ import { skillsData } from "data/skills";
 import { useSectionInView } from "hooks/useSectionInView";
 
 export const SkillsSection: React.FC = () => {
-  const { ref, motionProps } = useSectionInView();
+  const { ref, motionProps } = useSectionInView<HTMLUListElement>();
 
   return (
-    <motion.div
+    <motion.ul
       ref={ref}
       variants={skillsAnimations.container}
       {...motionProps}
-      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4"
+      className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4"
     >
       {skillsData.map(({ id, props }) => (
-        <motion.div
+        <motion.li
           key={id}
           variants={skillsAnimations.card}
-          {...hoverInteraction}
-          tabIndex={-1}
+          className={props.isFeatured === true ? "col-span-2" : undefined}
         >
           <SkillCard {...props} />
-        </motion.div>
+        </motion.li>
       ))}
-    </motion.div>
+    </motion.ul>
   );
 };

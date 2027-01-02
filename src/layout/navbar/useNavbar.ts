@@ -1,25 +1,41 @@
-import { useMemo, useState } from "react";
+// Framer-motion
+import { useReducedMotion } from "framer-motion";
+
+// React
+import { useCallback, useMemo, useState } from "react";
+
+// Hooks
+import { useActiveSection } from "hooks/useActiveSection";
+import { useLoadingAnimation } from "hooks/useLoadingAnimation";
+
+// Zustand Store
 import { useLoadingStore } from "stores/loadingStore";
 
 export const useNavbar = () => {
-  const canAnimate = useLoadingStore((store) => store.canAnimate);
+  const { activeSection } = useActiveSection();
+  const { motionProps } = useLoadingAnimation();
+
+  const hasLogoLanded = useLoadingStore((store) => store.hasLogoLanded);
+  const shouldReduceMotion = useReducedMotion() === true;
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
+  const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
-  const motionProps = useMemo(
+  const logoMotionProps = useMemo(
     () => ({
-      animate: canAnimate ? "visible" : "hidden",
-      initial: "hidden",
+      animate: hasLogoLanded || shouldReduceMotion ? "visible" : "hidden",
+      initial: shouldReduceMotion ? (false as const) : "hidden",
     }),
-    [canAnimate],
+    [hasLogoLanded, shouldReduceMotion],
   );
 
   return {
+    activeSection,
     closeMobileMenu,
     isMobileMenuOpen,
+    logoMotionProps,
     motionProps,
     toggleMobileMenu,
   };

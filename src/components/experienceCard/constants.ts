@@ -1,33 +1,30 @@
-import { Variants } from "framer-motion";
-import { fadeUp } from "utils/animations";
+import { UseScrollOptions, Variants } from "framer-motion";
+import { fadeLeft, pop, stagger } from "utils/animations";
 
 export interface IExperienceCardAnimations {
+  badge: Variants;
   bulletPoint: Variants;
-  company: Variants;
+  bulletPoints: Variants;
+  card: Variants;
   container: Variants;
-  content: Variants;
-  position: Variants;
+  date: Variants;
 }
 
 export const experienceCardAnimations: IExperienceCardAnimations = {
-  bulletPoint: fadeUp(0.4),
-  company: fadeUp(),
-  container: {
-    hidden: { opacity: 0, x: 200 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-        staggerChildren: 0.2,
-        when: "beforeChildren",
-      },
-      x: 0,
-    },
+  badge: pop(),
+  bulletPoint: fadeLeft(0.42, 14),
+  bulletPoints: stagger(0.07, 0.22),
+  card: fadeLeft(0.65, 36),
+  container: stagger(0),
+  date: {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.5 } },
   },
-  content: {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.2 } },
-  },
-  position: fadeUp(),
 };
+
+// The timeline reaches 62% of the screen height while scrolling
+export const TIMELINE_OFFSET: UseScrollOptions["offset"] = [
+  "start 0.62",
+  "end 0.62",
+];
+export const DOT_MARGIN = "99999px 0px -38% 0px";

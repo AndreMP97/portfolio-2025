@@ -5,14 +5,16 @@ import Photo from "assets/photo.webp";
 import { ButtonLink, TButtonLinkProps } from "components/buttonLink";
 
 // Constants
-import { hoverInteraction } from "utils/animations";
+import { heroCardAnimations, heroImageInteraction } from "./constants";
 
 // Framer-motion
 import { motion } from "framer-motion";
 
 // Hooks
-import { useHeroCard } from "./useHeroCard";
-import { baseConfig } from "config/base";
+import { useSectionInView } from "hooks/useSectionInView";
+
+// React
+import { Fragment } from "react";
 
 export type THeroCardProps = {
   /**
@@ -27,9 +29,18 @@ export type THeroCardProps = {
   description: string;
 
   /**
-   * The hero card sub title.
+   * The text above the title.
    */
-  subtitle: string;
+  eyebrow: string;
+
+  /**
+   * The hero card facts.
+   */
+  facts: {
+    id: string;
+    label: string;
+    value: string;
+  }[];
 
   /**
    * The hero card title.
@@ -40,65 +51,100 @@ export type THeroCardProps = {
 export const HeroCard: React.FC<THeroCardProps> = ({
   buttons,
   description,
-  subtitle,
+  eyebrow,
+  facts,
   title,
 }) => {
-  const { ref, heroCardAnimations, motionProps } = useHeroCard();
+  const { ref, motionProps } = useSectionInView();
 
   return (
     <motion.div
       ref={ref}
       variants={heroCardAnimations.container}
       {...motionProps}
-      className="border-aqua-mint bg-midnight-navy relative flex flex-col items-center justify-center gap-8 overflow-hidden rounded-2xl border-2 p-6 shadow-2xl md:flex-row md:gap-12 md:p-8 lg:gap-16 lg:p-10"
     >
-      <motion.div
-        variants={heroCardAnimations.textContainer}
-        className="order-2 flex flex-col items-start gap-4 text-left md:order-1"
-      >
-        <motion.h1
-          variants={heroCardAnimations.title}
-          className="text-4xl leading-tight font-bold tracking-tight text-white md:text-5xl md:leading-tight"
+      <div className="flex flex-col items-center gap-4 pt-7 pb-8 text-center md:flex-row md:gap-18 md:pt-20 md:pb-16 md:text-left">
+        <motion.div
+          variants={heroCardAnimations.textContainer}
+          className="order-2 flex flex-1 flex-col md:order-1"
         >
-          {title}
-        </motion.h1>
-        <motion.h2
-          variants={heroCardAnimations.subtitle}
-          className="text-3xl leading-tight font-semibold tracking-tight text-white md:text-4xl md:leading-tight"
-        >
-          {subtitle}
-        </motion.h2>
-        <motion.p
-          variants={heroCardAnimations.description}
-          className="text-lg leading-relaxed font-normal text-[#CCD6F6] md:text-xl md:leading-relaxed md:font-normal"
-        >
-          {description}
-        </motion.p>
-        {!!buttons &&
-          buttons.map((button) => (
-            <motion.div
-              key={button.id}
-              variants={heroCardAnimations.button}
-              {...hoverInteraction}
-              className="self-center md:self-start"
-              tabIndex={-1}
-            >
-              <ButtonLink {...button} />
-            </motion.div>
-          ))}
-      </motion.div>
+          <motion.p
+            variants={heroCardAnimations.item}
+            className="text-aqua-mint mb-2 text-lg font-medium md:mb-4 md:text-xl"
+          >
+            {eyebrow}
+          </motion.p>
 
-      <motion.img
-        variants={heroCardAnimations.image}
-        {...hoverInteraction}
-        className="border-aqua-mint order-1 aspect-square h-32 w-32 rounded-full border-2 bg-cover bg-center bg-no-repeat hover:cursor-pointer md:order-2 md:h-40 md:w-40 lg:h-48 lg:w-48"
-        src={Photo}
-        alt="Portrait of André Pacheco"
-        onClick={() =>
-          window.open(baseConfig.linkedin, "_blank", "noopener noreferrer")
-        }
-        tabIndex={-1}
-      />
+          {/* The title rises word by word */}
+          <motion.h1
+            variants={heroCardAnimations.title}
+            className="text-[35px] leading-[1.06] font-bold tracking-tight text-balance text-white md:text-5xl lg:text-[58px]"
+          >
+            {title.split(" ").map((word, index) => (
+              <Fragment key={`${word}-${index}`}>
+                <motion.span
+                  variants={heroCardAnimations.word}
+                  className="inline-block"
+                >
+                  {word}
+                </motion.span>{" "}
+              </Fragment>
+            ))}
+          </motion.h1>
+
+          <motion.p
+            variants={heroCardAnimations.item}
+            className="mt-3.5 mb-5.5 max-w-[36em] text-lg leading-[1.6] md:mt-5.5 md:mb-8 md:text-xl md:leading-[1.6]"
+          >
+            {description}
+          </motion.p>
+
+          {!!buttons && (
+            <motion.div
+              variants={heroCardAnimations.item}
+              className="flex flex-wrap gap-3"
+            >
+              {buttons.map((button) => (
+                <ButtonLink
+                  key={button.id}
+                  {...button}
+                  className="flex-[1_1_140px] md:flex-none"
+                />
+              ))}
+            </motion.div>
+          )}
+        </motion.div>
+
+        <motion.div
+          variants={heroCardAnimations.image}
+          className="order-1 shrink-0 md:order-2"
+        >
+          <motion.img
+            {...heroImageInteraction}
+            className="border-aqua-mint aspect-square w-32 rounded-full border-2 object-cover md:w-48"
+            src={Photo}
+            alt="Portrait of André Pacheco"
+          />
+        </motion.div>
+      </div>
+
+      <motion.dl
+        variants={heroCardAnimations.facts}
+        className="border-charcoal-navy divide-charcoal-navy grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0"
+      >
+        {facts.map(({ id, label, value }) => (
+          <motion.div
+            key={id}
+            variants={heroCardAnimations.fact}
+            className="grid grid-cols-[92px_1fr] items-baseline py-3.5 md:block md:px-6 md:py-5.5 md:first:pl-0"
+          >
+            <dt className="text-misty-blue text-[15px]">{label}</dt>
+            <dd className="text-base font-semibold text-white md:text-[17px]">
+              {value}
+            </dd>
+          </motion.div>
+        ))}
+      </motion.dl>
     </motion.div>
   );
 };

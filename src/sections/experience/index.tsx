@@ -6,10 +6,10 @@ import { experienceData } from "data/experience";
 
 export const ExperienceSection: React.FC = () => {
   return (
-    <div className="flex flex-col gap-8">
+    <ol>
       {experienceData.map(({ id, props }) => (
         <ExperienceCard key={id} {...props} />
       ))}
-    </div>
+    </ol>
   );
 };

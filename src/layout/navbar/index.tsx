@@ -8,57 +8,59 @@ import { DesktopNavbar } from "./components/desktop";
 import { MobileNavbar } from "./components/mobile";
 
 // Config
-import { navbarConfig } from "config/navbar";
+import { navbarConfig, navbarLogoId } from "config/navbar";
 
 // Constants
 import { navbarAnimations } from "./constants";
-import { hoverInteraction } from "utils/animations";
 
 // Hooks
 import { useNavbar } from "./useNavbar";
 
 export const Navbar: React.FC = () => {
-  const { logoProps, navLinks, onClick: navbarOnClick } = navbarConfig;
-  const { closeMobileMenu, isMobileMenuOpen, motionProps, toggleMobileMenu } =
-    useNavbar();
+  const { logoProps, navLinks, resumeButton, socialButtons } = navbarConfig;
+  const {
+    activeSection,
+    closeMobileMenu,
+    isMobileMenuOpen,
+    logoMotionProps,
+    motionProps,
+    toggleMobileMenu,
+  } = useNavbar();
 
   return (
     <motion.header
+      layoutRoot
       variants={navbarAnimations.container}
       {...motionProps}
-      className="border-b-space-blue bg-navy-blue z-navbar fixed inset-0 flex h-20 w-full items-center justify-center border-b border-solid whitespace-nowrap"
+      className="border-b-space-blue bg-navy-blue z-navbar fixed inset-x-0 top-0 flex h-20 items-center border-b border-solid whitespace-nowrap"
     >
       <nav
         className="container-layout flex flex-1 items-center justify-between"
-        role="navigation"
         aria-label="Main navigation"
       >
-        <motion.span
+        <motion.div
+          id={navbarLogoId}
           variants={navbarAnimations.logo}
-          {...hoverInteraction}
-          className="-rotate-12 p-2"
-          tabIndex={-1}
+          {...logoMotionProps}
+          className="-rotate-12"
         >
-          <LogoLink
-            {...logoProps}
-            onClick={() => {
-              navbarOnClick();
-              closeMobileMenu();
-            }}
-          />
-        </motion.span>
+          <LogoLink {...logoProps} onClick={closeMobileMenu} />
+        </motion.div>
 
-        <DesktopNavbar navLinks={navLinks} />
+        <DesktopNavbar
+          activeSection={activeSection}
+          navLinks={navLinks}
+          resumeButton={resumeButton}
+        />
 
         {/* Mobile Toggle Button */}
         <motion.div
-          variants={navbarAnimations.logo}
-          className="text-white focus-visible:outline-none md:hidden"
+          variants={navbarAnimations.toggle}
+          className="focus-within:outline-lavender-blue -mr-2.5 rounded-md text-white lg:hidden"
         >
           <Hamburger
             distance="md"
-            hideOutline
-            label="Menu Button"
+            label="Menu"
             size={28}
             toggled={isMobileMenuOpen}
             toggle={toggleMobileMenu}
@@ -67,9 +69,12 @@ export const Navbar: React.FC = () => {
       </nav>
 
       <MobileNavbar
+        activeSection={activeSection}
         isOpen={isMobileMenuOpen}
         navLinks={navLinks}
         onClose={closeMobileMenu}
+        resumeButton={resumeButton}
+        socialButtons={socialButtons}
       />
     </motion.header>
   );

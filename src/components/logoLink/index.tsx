@@ -1,3 +1,6 @@
+// Components
+import { Signature } from "components/signature";
+
 export type TLogoLinkProps = {
   /**
    * The logo aria-label.
@@ -10,11 +13,6 @@ export type TLogoLinkProps = {
   href: string;
 
   /**
-   * The logo label.
-   */
-  label: string;
-
-  /**
    * The logo additional onClick action.
    * @optional
    */
@@ -24,17 +22,16 @@ export type TLogoLinkProps = {
 export const LogoLink: React.FC<TLogoLinkProps> = ({
   ariaLabel,
   href,
-  label,
   onClick,
 }) => {
   return (
     <a
       aria-label={ariaLabel}
-      className="font-great-vibes hover:text-aqua-mint text-3xl leading-tight font-bold text-white"
+      className="focus-ring hover:text-aqua-mint block py-2 transition-colors"
       href={href}
       onClick={onClick}
     >
-      {label}
+      <Signature className="w-15.5" />
     </a>
   );
 };

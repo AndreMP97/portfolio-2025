@@ -1,5 +1,5 @@
 // Constants
-import { fadeUp } from "utils/animations";
+import { fadeUp, stagger } from "utils/animations";
 
 // Framer-motion
 import { Variants } from "framer-motion";
@@ -10,13 +10,6 @@ interface ISkillsAnimations {
 }
 
 export const skillsAnimations: ISkillsAnimations = {
-  card: fadeUp(),
-  container: {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  },
+  card: fadeUp(0.6, 28),
+  container: stagger(0.08),
 };
