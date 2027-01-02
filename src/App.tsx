@@ -2,30 +2,18 @@
 import { MotionConfig } from "framer-motion";
 
 // Components
-import { Loader } from "layout/loader";
-import { PageLayout } from "layout/pageLayout";
-import { Navbar } from "layout/navbar";
-import { Footer } from "layout/footer";
+import { HomePage } from "layout/homePage";
+import { NotFoundPage } from "layout/notFoundPage";
 
-// Hooks
-import { useSetup } from "hooks/useSetup";
-
-// Providers
-import { BreakpointProvider } from "providers/breakpointProvider";
+// The website has a single page, so any other path doesn't exist
+const HOME_PATHS = ["/", "/index.html"];
 
 const App = () => {
-  const { mountKey } = useSetup();
+  const isHomePage = HOME_PATHS.includes(window.location.pathname);
 
   return (
     <MotionConfig reducedMotion="user">
-      <BreakpointProvider key={mountKey}>
-        <div className="bg-navy-blue font-space-grotesk text-lavender-blue relative flex min-h-svh flex-col overflow-x-clip">
-          <Navbar />
-          <PageLayout />
-          <Footer />
-          <Loader />
-        </div>
-      </BreakpointProvider>
+      {isHomePage ? <HomePage /> : <NotFoundPage />}
     </MotionConfig>
   );
 };

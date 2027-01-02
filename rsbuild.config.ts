@@ -69,8 +69,8 @@ export default defineConfig({
   },
   source: {
     entry: {
-      // GitHub Pages serves 404.html when there is no page
-      404: "./src/notFound.tsx",
+      // GitHub Pages serves 404.html when there is no page, and App picks it
+      404: "./src/index.tsx",
       index: "./src/index.tsx",
     },
   },

@@ -15,7 +15,7 @@ import { notFoundPageAnimations } from "./constants";
 import { notFoundData } from "data/notFound";
 
 // Hooks
-import { useLoadingAnimation } from "hooks/useLoadingAnimation";
+import { useNotFoundPage } from "./useNotFoundPage";
 
 export const NotFoundPage: React.FC = () => {
   const {
@@ -26,7 +26,7 @@ export const NotFoundPage: React.FC = () => {
     network,
     title,
   } = notFoundData;
-  const { motionProps } = useLoadingAnimation();
+  const { motionProps } = useNotFoundPage();
 
   return (
     <div className="bg-navy-blue font-space-grotesk text-lavender-blue flex min-h-svh flex-col overflow-x-clip">
