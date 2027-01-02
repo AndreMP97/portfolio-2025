@@ -56,10 +56,10 @@ export const CopyButton: React.FC<TCopyButtonProps> = ({ label, value }) => {
           />
         )}
       </button>
-      <span className="text-aqua-mint text-[15px]" role="status">
+      <output className="text-aqua-mint text-[15px]">
         {result === "copied" && "Copied"}
         {result === "failed" && "Couldn’t copy"}
-      </span>
+      </output>
     </>
   );
 };

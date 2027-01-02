@@ -9,7 +9,7 @@ import { NetworkPanel } from "components/inspector/components/network";
 import { LogoLink } from "components/logoLink";
 
 // Constants
-import { notFoundPageAnimations } from "./constants";
+import { digitInteraction, notFoundPageAnimations } from "./constants";
 
 // Data
 import { notFoundData } from "data/notFound";
@@ -51,9 +51,9 @@ export const NotFoundPage: React.FC = () => {
                 key={`${digit}-${index}`}
                 variants={notFoundPageAnimations.digit}
               >
-                <span className="motion-safe:hover:animate-digit-wobble inline-block">
+                <motion.span {...digitInteraction} className="inline-block">
                   {digit}
-                </span>
+                </motion.span>
               </motion.span>
             ))}
           </motion.p>

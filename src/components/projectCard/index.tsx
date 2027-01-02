@@ -110,7 +110,7 @@ export const ProjectCard: React.FC<TProjectCardProps> = ({
 
           <div className="mt-auto pt-5.5">
             <ButtonLink
-              className="group-hover:bg-aqua-mint group-hover:text-navy-blue motion-safe:group-hover:[&_svg]:animate-arrow-launch font-semibold"
+              className="group-hover:bg-aqua-mint group-hover:text-navy-blue font-semibold [&_svg]:transition-[translate] motion-safe:group-hover:[&_svg]:translate-x-[3px] motion-safe:group-hover:[&_svg]:-translate-y-[3px]"
               href={link.href}
               id={link.label}
               isExternal

@@ -10,6 +10,7 @@ import { educationCardAnimations } from "./constants";
 import { motion } from "framer-motion";
 
 // Hooks
+import { useIconAnimation } from "hooks/useIconAnimation";
 import { useSectionInView } from "hooks/useSectionInView";
 
 // Types
@@ -82,11 +83,13 @@ export const EducationCard: React.FC<TEducationCardProps> = ({
     () => (type === educationCardType.university ? "IoSchool" : "IoRibbon"),
     [type],
   );
+  const { animateIcon } = useIconAnimation(iconName);
 
   return (
     <motion.div
       ref={ref}
       {...motionProps}
+      onPointerEnter={animateIcon}
       variants={educationCardAnimations.container}
       className="group card-highlight border-space-blue bg-midnight-navy hover:border-aqua-mint relative flex flex-col gap-4 overflow-hidden rounded-xl border px-5 py-5.5 transition-colors duration-300 md:flex-row md:gap-6 md:p-7.5"
     >
@@ -97,11 +100,7 @@ export const EducationCard: React.FC<TEducationCardProps> = ({
         <Icon iconName={iconName} />
       </span>
 
-      <IconTile
-        className="motion-safe:group-hover:[&_svg]:animate-cap-toss"
-        iconName={iconName}
-        size="lg"
-      />
+      <IconTile iconName={iconName} size="lg" />
 
       <div className="relative flex-1">
         <h3 className="text-xl leading-tight font-semibold tracking-tight text-white md:text-[23px]">

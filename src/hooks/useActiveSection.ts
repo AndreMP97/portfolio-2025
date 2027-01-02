@@ -27,16 +27,14 @@ const getActiveSection = (): string | undefined => {
     return navbarSectionIds.at(-1);
   }
 
-  return navbarSectionIds
-    .filter((id) => {
-      const section = document.getElementById(id);
+  return navbarSectionIds.findLast((id) => {
+    const section = document.getElementById(id);
 
-      return (
-        section != null &&
-        section.getBoundingClientRect().top < innerHeight * ACTIVE_LINE
-      );
-    })
-    .at(-1);
+    return (
+      section != null &&
+      section.getBoundingClientRect().top < innerHeight * ACTIVE_LINE
+    );
+  });
 };
 
 /**

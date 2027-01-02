@@ -29,12 +29,13 @@ export type TElementsPanelProps = {
 
 const OpeningTag: React.FC<TElement> = ({ attributes, tag }) => (
   <>
-    &lt;<span className="text-aqua-mint">{tag}</span>
+    {"<"}
+    <span className="text-aqua-mint">{tag}</span>
     {attributes.map(({ name, value }) => (
       <span key={name}>
-        {" "}
-        <span className="text-[#8fb7ff]">{name}</span>=
-        <span className="text-lavender-blue">&quot;{value}&quot;</span>
+        <span className="text-[#8fb7ff]">{` ${name}`}</span>
+        {"="}
+        <span className="text-lavender-blue">{`"${value}"`}</span>
       </span>
     ))}
   </>

@@ -1,5 +1,5 @@
 // Framer-motion
-import { Variants } from "framer-motion";
+import { MotionProps, Variants } from "framer-motion";
 
 // Utils
 import { stagger } from "utils/animations";
@@ -21,4 +21,8 @@ export const notFoundPageAnimations: INotFoundPageAnimations = {
       y: 0,
     },
   },
+};
+
+export const digitInteraction: MotionProps = {
+  whileHover: { rotate: [0, -9, 7, 0], transition: { duration: 0.6 } },
 };

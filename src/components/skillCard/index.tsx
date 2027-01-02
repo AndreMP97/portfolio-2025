@@ -3,8 +3,8 @@ import { Icon } from "components/icon";
 import { IconTile } from "components/iconTile";
 import { TagList } from "components/tagList";
 
-// Constants
-import { skillIconAnimations } from "./constants";
+// Hooks
+import { useIconAnimation } from "hooks/useIconAnimation";
 
 // Types
 import { TIconName } from "components/icon/types";
@@ -49,7 +49,7 @@ export const SkillCard: React.FC<TSkillCardProps> = ({
   tags,
   title,
 }) => {
-  const iconAnimation = skillIconAnimations[iconName] ?? "";
+  const { animateIcon } = useIconAnimation(iconName);
 
   return (
     <div
@@ -58,18 +58,19 @@ export const SkillCard: React.FC<TSkillCardProps> = ({
           ? "card-highlight p-5 motion-safe:hover:scale-[1.02] md:p-7"
           : "sheen p-4 hover:shadow-[0_16px_28px_#0006] motion-safe:hover:-translate-y-1.5 md:p-5.5"
       }`}
+      onPointerEnter={animateIcon}
     >
       {isFeatured && (
         <span
           aria-hidden="true"
-          className={`text-aqua-mint absolute top-[38%] -right-4.5 -translate-y-1/2 opacity-7 transition-opacity duration-300 group-hover:opacity-16 md:top-1/2 md:-right-8.5 [&_svg]:h-32.5 [&_svg]:w-32.5 md:[&_svg]:h-47.5 md:[&_svg]:w-47.5 ${iconAnimation}`}
+          className="text-aqua-mint absolute top-[38%] -right-4.5 -translate-y-1/2 opacity-7 transition-opacity duration-300 group-hover:opacity-16 md:top-1/2 md:-right-8.5 [&_svg]:h-32.5 [&_svg]:w-32.5 md:[&_svg]:h-47.5 md:[&_svg]:w-47.5"
         >
-          <Icon iconName={iconName} />
+          <Icon className="card-icon" iconName={iconName} />
         </span>
       )}
 
       <IconTile
-        className={`group-hover:bg-aqua-mint/18 group-hover:shadow-[0_0_22px_#64ffda40] ${iconAnimation}`}
+        className="group-hover:bg-aqua-mint/18 group-hover:shadow-[0_0_22px_#64ffda40]"
         iconName={iconName}
         size={isFeatured ? "lg" : "md"}
       />

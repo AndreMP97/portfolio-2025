@@ -5,7 +5,7 @@ import Photo from "assets/photo.webp";
 import { ButtonLink, TButtonLinkProps } from "components/buttonLink";
 
 // Constants
-import { heroCardAnimations } from "./constants";
+import { heroCardAnimations, heroImageInteraction } from "./constants";
 
 // Framer-motion
 import { motion } from "framer-motion";
@@ -119,8 +119,9 @@ export const HeroCard: React.FC<THeroCardProps> = ({
           variants={heroCardAnimations.image}
           className="order-1 shrink-0 md:order-2"
         >
-          <img
-            className="border-aqua-mint motion-safe:hover:animate-ring-pulse aspect-square w-32 rounded-full border-2 object-cover transition-[scale] duration-200 motion-safe:hover:scale-105 md:w-48"
+          <motion.img
+            {...heroImageInteraction}
+            className="border-aqua-mint aspect-square w-32 rounded-full border-2 object-cover md:w-48"
             src={Photo}
             alt="Portrait of André Pacheco"
           />

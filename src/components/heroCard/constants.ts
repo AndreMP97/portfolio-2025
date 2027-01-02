@@ -1,5 +1,5 @@
 // Framer motion
-import { Variants } from "framer-motion";
+import { MotionProps, Variants } from "framer-motion";
 
 // Utils
 import { fadeUp, stagger } from "utils/animations";
@@ -24,4 +24,16 @@ export const heroCardAnimations: IHeroCardAnimations = {
   textContainer: stagger(0.09),
   title: stagger(0.055),
   word: fadeUp(0.5, 34),
+};
+
+// A ring that spreads from the photo
+export const heroImageInteraction: MotionProps = {
+  whileHover: {
+    boxShadow: ["0 0 0 0px #64ffda80", "0 0 0 22px #64ffda00"],
+    scale: 1.05,
+    transition: {
+      boxShadow: { duration: 1, ease: "easeOut" },
+      scale: { duration: 0.2 },
+    },
+  },
 };

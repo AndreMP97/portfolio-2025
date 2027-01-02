@@ -42,7 +42,7 @@ export const IconTile: React.FC<TIconTileProps> = ({
     <span
       className={`text-aqua-mint border-aqua-mint/20 bg-aqua-mint/10 grid shrink-0 place-items-center border transition-[background-color,box-shadow,color] duration-300 ${sizeClassName} ${className}`.trim()}
     >
-      <Icon iconName={iconName} size={iconSize} />
+      <Icon className="card-icon" iconName={iconName} size={iconSize} />
     </span>
   );
 };
