@@ -4,6 +4,9 @@ import { useReducedMotion } from "framer-motion";
 // React
 import { useEffect, useMemo } from "react";
 
+// Utils
+import { setInitialScroll } from "utils/scroll";
+
 // Zustand Store
 import { useLoadingStore } from "stores/loadingStore";
 
@@ -41,15 +44,22 @@ export const useSetup = () => {
     };
   }, [shouldReduceMotion]);
 
-  // The sections don't exist yet when the browser looks for the hash
   useEffect(() => {
-    const { hash } = window.location;
+    // The browser would go back to where the page was before the reload
+    history.scrollRestoration = "manual";
+    setInitialScroll();
 
-    if (hash.length > 1) {
-      document
-        .getElementById(hash.slice(1))
-        ?.scrollIntoView({ behavior: "instant" });
+    const restoreDefault = () => {
+      history.scrollRestoration = "auto";
+    };
+
+    if (document.readyState === "complete") {
+      restoreDefault();
+      return;
     }
+
+    window.addEventListener("load", restoreDefault, { once: true });
+    return () => window.removeEventListener("load", restoreDefault);
   }, []);
 
   return { mountKey };
