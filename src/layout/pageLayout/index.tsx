@@ -7,13 +7,18 @@ import { sectionsConfig, TSectionKeys } from "config/sections";
 
 export const PageLayout: React.FC = () => {
   return (
-    <main className="container-layout flex flex-1 flex-col justify-start gap-16 py-16 lg:gap-20 lg:py-20">
+    <main className="flex flex-1 flex-col gap-16 pt-20 md:gap-20">
       {Object.entries(sectionsConfig).map(([key, section]) => {
         const Component = sectionComponents[key as TSectionKeys];
         const title = section.showTitle ? section.title : undefined;
 
         return (
-          <SectionLayout key={section.id} id={section.id} title={title}>
+          <SectionLayout
+            key={section.id}
+            id={section.id}
+            isFullWidth={section.isFullWidth}
+            title={title}
+          >
             <Component />
           </SectionLayout>
         );

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 
-export const useMobileNavbar = (isOpen: boolean) => {
+export const useMobileNavbar = (isOpen: boolean, onClose: () => void) => {
   const motionProps = useMemo(
     () => ({
       animate: "visible",
@@ -11,16 +11,20 @@ export const useMobileNavbar = (isOpen: boolean) => {
   );
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   return { motionProps };
 };

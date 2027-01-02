@@ -1,30 +1,27 @@
 import { Variants } from "framer-motion";
-import { fadeDown, fadeUp } from "utils/animations";
+import { fadeUp, stagger } from "utils/animations";
 
 export interface IContactCardAnimations {
   button: Variants;
+  buttons: Variants;
   container: Variants;
   content: Variants;
-  description: Variants;
-  title: Variants;
+  email: Variants;
+  item: Variants;
 }
 
 export const contactCardAnimations: IContactCardAnimations = {
-  button: fadeUp(),
-  container: {
-    hidden: { opacity: 0 },
+  button: fadeUp(0.6, 16),
+  buttons: stagger(0.1, 0.22),
+  container: stagger(0),
+  content: stagger(0.12),
+  // The underline grows below the email
+  email: {
+    hidden: { backgroundSize: "0% 2px" },
     visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.15,
-      },
+      backgroundSize: "100% 2px",
+      transition: { delay: 0.45, duration: 0.8, ease: [0.2, 0.8, 0.2, 1] },
     },
   },
-  content: {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.15 } },
-  },
-  description: fadeUp(),
-  title: fadeDown(),
+  item: fadeUp(0.6, 16),
 };

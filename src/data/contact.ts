@@ -10,21 +10,20 @@ import { TContactCardProps } from "components/contactCard";
 export const contactData: TContactCardProps = {
   buttons: [
     {
-      ariaLabel: "LinkedIn Profile",
       href: baseConfig.linkedin,
       id: nanoid(),
-      label: "LinkedIn Profile",
+      isExternal: true,
+      label: "LinkedIn",
       leftIcon: "IoLogoLinkedin",
     },
     {
-      ariaLabel: "Personal email",
-      href: baseConfig.email,
+      href: baseConfig.resume,
       id: nanoid(),
-      label: "Email",
-      leftIcon: "IoPaperPlane",
+      label: "Resume (PDF)",
     },
   ],
   description:
-    "I'm always open to discuss new projects, ideas or opportunities.\nFeel free to reach out!",
+    "I’m always open to discuss new projects, ideas or opportunities.",
+  email: baseConfig.email,
   title: "Get in touch",
 };

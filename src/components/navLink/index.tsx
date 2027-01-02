@@ -1,3 +1,9 @@
+// Framer-motion
+import { motion } from "framer-motion";
+
+// Constants
+import { navLinkTransition } from "./constants";
+
 export type TNavLinkProps = {
   /**
    * The section id.
@@ -5,18 +11,36 @@ export type TNavLinkProps = {
   id: string;
 
   /**
+   * Whether the section is being read.
+   * @default false
+   */
+  isActive?: boolean;
+
+  /**
    * The nav link label.
    */
   label: string;
 };
 
-export const NavLink: React.FC<TNavLinkProps> = ({ id, label }) => {
+export const NavLink: React.FC<TNavLinkProps> = ({
+  id,
+  isActive = false,
+  label,
+}) => {
   return (
     <a
-      className="hover:text-aqua-mint focus-ring text-xl leading-normal font-medium text-white transition-colors md:text-lg"
+      aria-current={isActive ? "true" : undefined}
+      className={`hover:text-aqua-mint focus-ring relative block px-3 py-2.5 text-lg leading-normal font-medium transition-colors ${isActive ? "text-aqua-mint" : "text-white"}`}
       href={`#${id}`}
     >
       {label}
+      {isActive && (
+        <motion.span
+          layoutId="nav-link-underline"
+          transition={navLinkTransition}
+          className="bg-aqua-mint absolute inset-x-0 bottom-0 h-0.5"
+        />
+      )}
     </a>
   );
 };

@@ -1,20 +1,30 @@
+// Assets
+import Photo from "assets/photo.webp";
+
 // Framer Motion
 import { motion, AnimatePresence } from "framer-motion";
 
 // Components
-import { NavLink } from "components/navLink";
+import { ButtonLink, TButtonLinkProps } from "components/buttonLink";
+import { MobileNavLink } from "components/mobileNavLink";
 
 // Config
+import { baseConfig } from "config/base";
 import { TSection } from "config/sections";
 
 // Constants
 import { navbarAnimations } from "layout/navbar/constants";
-import { hoverInteraction } from "utils/animations";
 
 // Hooks
 import { useMobileNavbar } from "./useMobileNavbar";
 
 export type TMobileNavbarProps = {
+  /**
+   * The id of the section that is being read
+   * @optional
+   */
+  activeSection?: string;
+
   /**
    * Whether the mobile navbar is open
    */
@@ -29,14 +39,27 @@ export type TMobileNavbarProps = {
    * Callback to close the navbar
    */
   onClose: () => void;
+
+  /**
+   * The resume button
+   */
+  resumeButton: TButtonLinkProps;
+
+  /**
+   * The social buttons
+   */
+  socialButtons: TButtonLinkProps[];
 };
 
 export const MobileNavbar: React.FC<TMobileNavbarProps> = ({
+  activeSection,
   isOpen,
   navLinks,
   onClose,
+  resumeButton,
+  socialButtons,
 }) => {
-  const { motionProps } = useMobileNavbar(isOpen);
+  const { motionProps } = useMobileNavbar(isOpen, onClose);
 
   return (
     <AnimatePresence>
@@ -44,23 +67,53 @@ export const MobileNavbar: React.FC<TMobileNavbarProps> = ({
         <motion.div
           {...motionProps}
           variants={navbarAnimations.mobileMenu}
-          className="bg-navy-blue z-navbar fixed inset-0 top-20 h-full w-full text-white md:hidden"
+          className="bg-navy-blue z-navbar fixed inset-0 top-20 flex flex-col overflow-y-auto px-4 pt-3 pb-5 text-white lg:hidden"
         >
+          <div className="flex items-center gap-3.5 px-1 pt-2 pb-4">
+            <img
+              alt=""
+              className="border-aqua-mint h-13 w-13 rounded-full border-2 object-cover"
+              src={Photo}
+            />
+            <div>
+              <p className="text-lg leading-snug font-bold">
+                {baseConfig.name}
+              </p>
+              <p className="text-misty-blue text-base">{baseConfig.role}</p>
+            </div>
+          </div>
+
           <motion.ul
             variants={navbarAnimations.mobileMenuLinks}
-            className="flex h-full flex-col items-center justify-center gap-8 pb-20"
+            className="flex flex-col gap-1"
           >
-            {navLinks.map((link) => (
+            {navLinks.map(({ iconName, id, title }) => (
               <motion.li
-                key={link.id}
+                key={id}
                 variants={navbarAnimations.mobileMenuLinksItem}
-                {...hoverInteraction}
-                onClick={onClose}
               >
-                <NavLink id={link.id} label={link.title} />
+                <MobileNavLink
+                  iconName={iconName}
+                  id={id}
+                  isActive={id === activeSection}
+                  label={title}
+                  onClick={onClose}
+                />
               </motion.li>
             ))}
           </motion.ul>
+
+          <div className="mt-auto flex gap-3 pt-5">
+            <ButtonLink
+              {...resumeButton}
+              className="flex-1"
+              onClick={onClose}
+              variant="filled"
+            />
+            {socialButtons.map((button) => (
+              <ButtonLink key={button.id} {...button} onClick={onClose} />
+            ))}
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

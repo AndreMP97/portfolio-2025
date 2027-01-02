@@ -1,3 +1,6 @@
+// Types
+import { TIconName } from "components/icon/types";
+
 export const sectionKeys = {
   about: "about",
   contact: "contact",
@@ -11,13 +14,15 @@ export const sectionKeys = {
 export type TSectionKeys = keyof typeof sectionKeys;
 
 export type TSection = {
-  altTitle?: string;
+  iconName?: TIconName;
   id: string;
+  isFullWidth?: boolean;
   showInNavbar: boolean;
   showTitle: boolean;
   title: string;
 };
 
+// The sections are rendered in this order
 export const sectionsConfig: Record<TSectionKeys, TSection> = {
   [sectionKeys.hero]: {
     id: sectionKeys.hero,
@@ -25,39 +30,45 @@ export const sectionsConfig: Record<TSectionKeys, TSection> = {
     showTitle: false,
     title: "Hero",
   },
-  [sectionKeys.about]: {
-    id: sectionKeys.about,
+  [sectionKeys.experience]: {
+    iconName: "IoBriefcase",
+    id: sectionKeys.experience,
     showInNavbar: true,
     showTitle: true,
-    title: "About Me",
+    title: "Experience",
   },
   [sectionKeys.skills]: {
+    iconName: "IoHammer",
     id: sectionKeys.skills,
     showInNavbar: true,
     showTitle: true,
     title: "Skills",
   },
   [sectionKeys.projects]: {
+    iconName: "IoCodeSlashOutline",
     id: sectionKeys.projects,
     showInNavbar: true,
     showTitle: true,
     title: "Projects",
   },
-  [sectionKeys.experience]: {
-    id: sectionKeys.experience,
+  [sectionKeys.about]: {
+    iconName: "IoPerson",
+    id: sectionKeys.about,
     showInNavbar: true,
     showTitle: true,
-    title: "Experience",
+    title: "About",
   },
   [sectionKeys.education]: {
+    iconName: "IoSchool",
     id: sectionKeys.education,
     showInNavbar: true,
     showTitle: true,
     title: "Education",
   },
   [sectionKeys.contact]: {
-    altTitle: "Get in Touch",
+    iconName: "IoPaperPlane",
     id: sectionKeys.contact,
+    isFullWidth: true,
     showInNavbar: true,
     showTitle: false,
     title: "Contact",

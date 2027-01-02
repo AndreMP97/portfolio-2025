@@ -1,7 +1,12 @@
 // Config
+import { baseConfig } from "./base";
 import { sectionsConfig, TSection } from "./sections";
 
+// nanoid
+import { nanoid } from "nanoid/non-secure";
+
 // Types
+import { TButtonLinkProps } from "components/buttonLink";
 import { TLogoLinkProps } from "components/logoLink";
 
 export type TNavbarConfig = {
@@ -16,22 +21,50 @@ export type TNavbarConfig = {
   navLinks: TSection[];
 
   /**
-   * The navbar onClick handler.
+   * The resume button, which is always in the navbar.
    */
-  onClick: () => void;
+  resumeButton: TButtonLinkProps;
+
+  /**
+   * The social buttons, which are only in the mobile menu.
+   */
+  socialButtons: TButtonLinkProps[];
 };
 
 export const navbarConfig: TNavbarConfig = {
   logoProps: {
-    ariaLabel: "André Pacheco's portfolio",
+    ariaLabel: "André Pacheco, back to top",
     href: "#",
-    label: "AP",
   },
   navLinks: Object.values(sectionsConfig).filter(
     (section) => section.showInNavbar,
   ),
-  onClick: () =>
-    document
-      .getElementById("content-wrapper")
-      ?.scrollTo({ behavior: "smooth", left: 0, top: 0 }),
+  resumeButton: {
+    href: baseConfig.resume,
+    id: nanoid(),
+    label: "Resume",
+  },
+  socialButtons: [
+    {
+      href: baseConfig.linkedin,
+      id: nanoid(),
+      isExternal: true,
+      isIconOnly: true,
+      label: "LinkedIn",
+      leftIcon: "IoLogoLinkedin",
+    },
+    {
+      href: baseConfig.github,
+      id: nanoid(),
+      isExternal: true,
+      isIconOnly: true,
+      label: "GitHub",
+      leftIcon: "IoLogoGithub",
+    },
+  ],
 };
+
+/**
+ * The id of the logo, where the signature of the loader lands.
+ */
+export const navbarLogoId = "navbar-logo";

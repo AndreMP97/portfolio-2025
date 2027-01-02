@@ -1,5 +1,8 @@
 /* eslint-disable sort-keys */
 
+// Config
+import { sectionKeys } from "config/sections";
+
 // nanoid
 import { nanoid } from "nanoid/non-secure";
 
@@ -18,27 +21,20 @@ export const educationData: TEducationData[] = [
     props: {
       title: "Bachelor of Science in Electrical and Computer Engineering",
       place: "ISEP - Instituto Superior de Engenharia do Porto",
-      startDate: "2014",
-      endDate: "2018",
+      startDate: "2018",
+      endDate: "2022",
       description:
-        "Studied Electrical and Computer Engineering with a hands-on approach, completing multiple software projects and explored emerging trends in electronics, automation, networks, IoT, and renewable energy.",
-      bulletPointsTitle: "Key Highlights:",
-      bulletPoints: [
-        {
-          id: nanoid(),
-          bulletPoint:
-            "Designed and built digital and electronic systems through hands-on coursework",
-        },
-        {
-          id: nanoid(),
-          bulletPoint:
-            "Applied network, automation, and computational skills in real-world projects",
-        },
-        {
-          id: nanoid(),
-          bulletPoint:
-            "Completed a full-stack final degree project proposed and guided by the institution",
-        },
+        "A hands-on degree with multiple software projects along the way.",
+      link: {
+        href: `#${sectionKeys.projects}`,
+        label: "Final project: Internship Management Platform",
+      },
+      tags: [
+        { id: nanoid(), description: "Electronics" },
+        { id: nanoid(), description: "Automation" },
+        { id: nanoid(), description: "Networks" },
+        { id: nanoid(), description: "IoT" },
+        { id: nanoid(), description: "Renewable energy" },
       ],
       type: educationCardType.university,
     },

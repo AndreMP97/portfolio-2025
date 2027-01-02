@@ -1,5 +1,7 @@
 // Components
 import { Icon } from "components/icon";
+import { IconTile } from "components/iconTile";
+import { TagList } from "components/tagList";
 
 // Constants
 import { educationCardAnimations } from "./constants";
@@ -17,21 +19,7 @@ import { TIconName } from "components/icon/types";
 
 export type TEducationCardProps = {
   /**
-   * The eduction card bullet points.
-   */
-  bulletPoints: {
-    bulletPoint: string;
-    id: string;
-  }[];
-
-  /**
-   * The eduction card bullet points title.
-   * @example "Skills acquired"
-   */
-  bulletPointsTitle: string;
-
-  /**
-   * The eduction card description
+   * The education card description
    */
   description: string;
 
@@ -39,6 +27,15 @@ export type TEducationCardProps = {
    * The education card end date
    */
   endDate: string;
+
+  /**
+   * The education card link
+   * @optional
+   */
+  link?: {
+    href: string;
+    label: string;
+  };
 
   /**
    * The education card place
@@ -51,23 +48,31 @@ export type TEducationCardProps = {
   startDate?: string;
 
   /**
-   * The eduction card title
+   * The education card tags
+   */
+  tags: {
+    description: string;
+    id: string;
+  }[];
+
+  /**
+   * The education card title
    */
   title: string;
 
   /**
-   * The eduction card type
+   * The education card type
    */
   type: TEducationCardType;
 };
 
 export const EducationCard: React.FC<TEducationCardProps> = ({
-  bulletPoints,
-  bulletPointsTitle,
   description,
   endDate,
+  link,
   place,
   startDate,
+  tags,
   title,
   type,
 }) => {
@@ -83,56 +88,47 @@ export const EducationCard: React.FC<TEducationCardProps> = ({
       ref={ref}
       {...motionProps}
       variants={educationCardAnimations.container}
-      className="flex flex-col gap-3"
+      className="group card-highlight border-space-blue bg-midnight-navy hover:border-aqua-mint relative flex flex-col gap-4 overflow-hidden rounded-xl border px-5 py-5.5 transition-colors duration-300 md:flex-row md:gap-6 md:p-7.5"
     >
-      <motion.div variants={educationCardAnimations.content}>
-        <div className="flex items-center gap-4">
-          <Icon className="text-aqua-mint" iconName={iconName} />
-          <motion.h3
-            variants={educationCardAnimations.title}
-            className="text-xl leading-normal font-semibold text-white"
-          >
-            {title}
-          </motion.h3>
-        </div>
+      <span
+        aria-hidden="true"
+        className="text-aqua-mint absolute top-[22%] -right-4.5 -translate-y-1/2 opacity-7 transition-[opacity,rotate] duration-500 group-hover:opacity-13 motion-safe:group-hover:-rotate-6 md:top-1/2 md:right-6 [&_svg]:h-32.5 [&_svg]:w-32.5 md:[&_svg]:h-57.5 md:[&_svg]:w-57.5"
+      >
+        <Icon iconName={iconName} />
+      </span>
 
-        <motion.p
-          variants={educationCardAnimations.place}
-          className="text-lavender-blue mt-1 text-lg leading-normal font-medium"
-        >
-          {place} |{" "}
-          <span className="text-dusty-blue">
-            {startDate != null && `${startDate} - `}
+      <IconTile
+        className="motion-safe:group-hover:[&_svg]:animate-cap-toss"
+        iconName={iconName}
+        size="lg"
+      />
+
+      <div className="relative flex-1">
+        <h3 className="text-xl leading-tight font-semibold tracking-tight text-white md:text-[23px]">
+          {title}
+        </h3>
+
+        <p className="mt-1.5 text-lg leading-[1.6] font-medium">
+          {place}{" "}
+          <span className="text-misty-blue">
+            | {startDate != null && `${startDate} - `}
             {endDate}
           </span>
-        </motion.p>
+        </p>
 
-        <motion.p
-          variants={educationCardAnimations.description}
-          className="text-lavender-blue mt-2 text-base leading-relaxed font-normal"
-        >
-          {description}
-        </motion.p>
+        <p className="mt-2.5 text-[17px] leading-[1.6]">{description}</p>
 
-        <motion.div variants={educationCardAnimations.content} className="mt-3">
-          <motion.h4
-            variants={educationCardAnimations.bulletPointTitle}
-            className="text-md text-aqua-mint mb-1 leading-tight font-semibold"
+        <TagList className="mt-4" tags={tags} />
+
+        {link && (
+          <a
+            className="text-aqua-mint focus-ring mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-5"
+            href={link.href}
           >
-            {bulletPointsTitle}
-          </motion.h4>
-          <ul className="text-lavender-blue marker:text-aqua-mint list-inside list-disc space-y-1 pl-2 text-base leading-relaxed font-normal">
-            {bulletPoints.map(({ id, bulletPoint }) => (
-              <motion.li
-                key={id}
-                variants={educationCardAnimations.bulletPoint}
-              >
-                {bulletPoint}
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
-      </motion.div>
+            {link.label}
+          </a>
+        )}
+      </div>
     </motion.div>
   );
 };

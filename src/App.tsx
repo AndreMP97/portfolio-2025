@@ -1,3 +1,6 @@
+// Framer-motion
+import { MotionConfig } from "framer-motion";
+
 // Components
 import { Loader } from "layout/loader";
 import { PageLayout } from "layout/pageLayout";
@@ -14,19 +17,16 @@ const App = () => {
   const { mountKey } = useSetup();
 
   return (
-    <BreakpointProvider key={mountKey}>
-      <div className="bg-navy-blue font-space-grotesk relative flex h-svh flex-col overflow-hidden">
-        <Navbar />
-        <div
-          id="content-wrapper"
-          className="scrollbar-track-navy-blue scrollbar-thumb-lavender-blue scrollbar-thumb-rounded-full absolute top-20 right-0 bottom-0 left-0 flex scrollbar-thin flex-col overflow-x-hidden overflow-y-auto motion-safe:scroll-smooth"
-        >
+    <MotionConfig reducedMotion="user">
+      <BreakpointProvider key={mountKey}>
+        <div className="bg-navy-blue font-space-grotesk text-lavender-blue relative flex min-h-svh flex-col overflow-x-clip">
+          <Navbar />
           <PageLayout />
           <Footer />
+          <Loader />
         </div>
-        <Loader />
-      </div>
-    </BreakpointProvider>
+      </BreakpointProvider>
+    </MotionConfig>
   );
 };
 

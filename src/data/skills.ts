@@ -9,6 +9,10 @@ type TSkillData = {
   props: TSkillCardProps;
 };
 
+// Helper to generate tags with ids
+const generateTags = (tags: string[]) =>
+  tags.map((tag) => ({ description: tag, id: nanoid() }));
+
 const generateSkill = (props: TSkillCardProps): TSkillData => ({
   id: nanoid(),
   props,
@@ -16,24 +20,35 @@ const generateSkill = (props: TSkillCardProps): TSkillData => ({
 
 export const skillsData: TSkillData[] = [
   generateSkill({
-    description: "HTML, CSS, TypeScript",
-    iconName: "IoCodeSlashOutline",
-  }),
-  generateSkill({
-    description: "React.js, React Native",
     iconName: "IoLogoReact",
+    isFeatured: true,
+    tags: generateTags(["Web apps", "Mobile apps", "Next.js"]),
+    title: "React.js, React Native",
   }),
   generateSkill({
-    description: "Responsive Design",
+    iconName: "IoCodeSlashOutline",
+    isFeatured: true,
+    tags: generateTags(["Tailwind CSS", "Design systems"]),
+    title: "HTML, CSS, TypeScript",
+  }),
+  generateSkill({
+    description: "From phone to desktop",
     iconName: "IoPhonePortraitOutline",
+    title: "Responsive Design",
   }),
   generateSkill({
-    description: "Git & Version Control",
+    description: "Code reviews and workflow",
     iconName: "IoGitMergeOutline",
+    title: "Git & Version Control",
   }),
   generateSkill({
-    description: "DevTools & Debugging",
+    description: "Finding and fixing issues",
     iconName: "IoHammer",
+    title: "DevTools & Debugging",
   }),
-  generateSkill({ description: "Optimization", iconName: "IoSpeedometer" }),
-] as const;
+  generateSkill({
+    description: "Speed and maintainability",
+    iconName: "IoSpeedometer",
+    title: "Optimization",
+  }),
+];

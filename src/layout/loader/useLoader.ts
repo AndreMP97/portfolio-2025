@@ -1,30 +1,36 @@
-// React
-import { useEffect, useMemo, useState } from "react";
+// Framer-motion
+import { TargetAndTransition, useReducedMotion } from "framer-motion";
 
-// Constants
-import {
-  ANIMATION_FADE_OUT_LETTERS,
-  ANIMATION_SLIDE_PANELS,
-} from "./constants";
+// React
+import { useEffect, useMemo, useRef, useState } from "react";
+
+// Config
+import { navbarLogoId } from "config/navbar";
 
 // Provider context
 import { useBreakpointContext } from "providers/breakpointProvider";
+
+// Utils
+import { getFlight } from "./flight";
 
 // Zustand Store
 import { useLoadingStore } from "stores/loadingStore";
 
 export const useLoader = () => {
   const { isTablet } = useBreakpointContext();
-  const isLoading = useLoadingStore((store) => store.isLoading);
+  const shouldReduceMotion = useReducedMotion() === true;
 
-  const [hideLetters, setHideLetters] = useState(false);
-  const [hideLoader, setHideLoader] = useState(false);
-  const [slidePanels, setSlidePanels] = useState(false);
+  const hasLogoLanded = useLoadingStore((store) => store.hasLogoLanded);
+  const isLoading = useLoadingStore((store) => store.isLoading);
+  const setHasLogoLanded = useLoadingStore((store) => store.setHasLogoLanded);
+
+  const signatureRef = useRef<HTMLDivElement>(null);
+  const [flight, setFlight] = useState<TargetAndTransition>();
 
   const leftPanelAnimate = useMemo(() => {
-    if (slidePanels) return isTablet ? "slideUp" : "slideLeft";
+    if (!isLoading) return isTablet ? "slideUp" : "slideLeft";
     return isTablet ? "hiddenUp" : "hiddenLeft";
-  }, [isTablet, slidePanels]);
+  }, [isLoading, isTablet]);
 
   const leftPanelClass = useMemo(
     () =>
@@ -35,9 +41,9 @@ export const useLoader = () => {
   );
 
   const rightPanelAnimate = useMemo(() => {
-    if (slidePanels) return isTablet ? "slideDown" : "slideRight";
+    if (!isLoading) return isTablet ? "slideDown" : "slideRight";
     return isTablet ? "hiddenDown" : "hiddenRight";
-  }, [isTablet, slidePanels]);
+  }, [isLoading, isTablet]);
 
   const rightPanelClass = useMemo(
     () =>
@@ -47,78 +53,43 @@ export const useLoader = () => {
     [isTablet],
   );
 
-  // When loading ends, fade out letters, then slide panels
+  const seamClasses = useMemo(
+    () =>
+      isTablet
+        ? [
+            "left-0 top-1/2 h-0.5 w-[calc(50%-125px)] -mt-px origin-right",
+            "right-0 top-1/2 h-0.5 w-[calc(50%-125px)] -mt-px origin-left",
+          ]
+        : [
+            "top-0 left-1/2 w-0.5 h-[calc(50%-90px)] -ml-px origin-bottom",
+            "bottom-0 left-1/2 w-0.5 h-[calc(50%-90px)] -ml-px origin-top",
+          ],
+    [isTablet],
+  );
+
+  // When loading ends, the signature flies to the navbar logo
   useEffect(() => {
-    if (!isLoading) {
-      setHideLetters(true);
+    if (isLoading) return;
 
-      const timer = setTimeout(
-        () => setSlidePanels(true),
-        ANIMATION_FADE_OUT_LETTERS,
-      );
+    const logo = document.getElementById(navbarLogoId);
 
-      return () => clearTimeout(timer);
-    }
-  }, [isLoading]);
-
-  // Hide loader completely after panels finish sliding
-  useEffect(() => {
-    if (slidePanels) {
-      const timer = setTimeout(
-        () => setHideLoader(true),
-        ANIMATION_SLIDE_PANELS,
-      );
-
-      return () => clearTimeout(timer);
-    }
-  }, [slidePanels]);
-
-  // Disable body scroll when loading
-  useEffect(() => {
-    const el = document.getElementById("content-wrapper") as HTMLDivElement;
-
-    if (isLoading) {
-      // Freeze body scroll
-      document.body.style.position = "fixed";
-      document.body.style.top = "0";
-      document.body.style.left = "0";
-      document.body.style.right = "0";
-      document.body.style.overflow = "hidden";
-      document.body.style.width = "100%";
-
-      // Immediately scroll to top
-      el.scrollTo({ behavior: "instant", left: 0, top: 0 });
+    if (signatureRef.current != null && logo != null) {
+      setFlight(getFlight(signatureRef.current, logo));
     } else {
-      // Unfreeze scroll after animation
-      setTimeout(() => {
-        document.body.style.position = "";
-        document.body.style.top = "";
-        document.body.style.left = "";
-        document.body.style.right = "";
-        document.body.style.overflow = "";
-        document.body.style.width = "";
-
-        // Scroll to hash if present
-        const hash = window.location.hash;
-        if (hash) {
-          const element = document.querySelector(hash);
-          if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-          }
-        } else {
-          // Otherwise ensure scroll is at top
-          el.scrollTo({ behavior: "instant", left: 0, top: 0 });
-        }
-      }, ANIMATION_SLIDE_PANELS);
+      setHasLogoLanded(true);
     }
-  }, [isLoading]);
+  }, [isLoading, setHasLogoLanded]);
 
   return {
-    hideLetters,
-    hideLoader,
+    flight,
+    handleFlightComplete: () => setHasLogoLanded(true),
+    hideLoader: hasLogoLanded || shouldReduceMotion,
     leftPanelAnimate,
     leftPanelClass,
     rightPanelAnimate,
     rightPanelClass,
+    seamAnimate: isLoading ? "visible" : "leave",
+    seamClasses,
+    signatureRef,
   };
 };

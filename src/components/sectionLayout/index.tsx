@@ -15,6 +15,12 @@ export type TSectionLayoutProps = {
   id: string;
 
   /**
+   * Whether the content goes from edge to edge of the screen.
+   * @default false
+   */
+  isFullWidth?: boolean;
+
+  /**
    * The section title.
    * @optional
    */
@@ -23,24 +29,33 @@ export type TSectionLayoutProps = {
 
 export const SectionLayout: React.FC<TSectionLayoutProps> = ({
   id,
+  isFullWidth = false,
   title,
   children,
 }) => {
   const { ref, motionProps } = useSectionInView<HTMLHeadingElement>();
 
   return (
-    <section className="flex scroll-mt-4 flex-col gap-6" id={id}>
+    <section
+      className={`flex flex-col gap-6 ${isFullWidth ? "" : "container-layout"}`.trim()}
+      id={id}
+    >
       {title != null && (
         <motion.h2
           ref={ref}
-          variants={sectionAnimations.title}
           {...motionProps}
-          className="text-center text-3xl leading-tight font-bold tracking-tight text-white md:text-left"
+          className="text-3xl leading-tight font-bold tracking-tight text-white md:text-[2rem]"
         >
-          {title}
+          {/* The clipped text has no area, so the heading is what's observed */}
+          <motion.span
+            variants={sectionAnimations.title}
+            className="inline-block"
+          >
+            {title}
+          </motion.span>
         </motion.h2>
       )}
-      <div className="section-container">{children}</div>
+      {children}
     </section>
   );
 };

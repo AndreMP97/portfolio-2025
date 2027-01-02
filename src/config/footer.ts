@@ -4,14 +4,34 @@ import { baseConfig } from "./base";
 // nanoid
 import { nanoid } from "nanoid/non-secure";
 
-// Types
-import { TIconLinkProps } from "components/iconLink";
+export type TFooterLink = {
+  /**
+   * The link href.
+   */
+  href: string;
+
+  /**
+   * The link id.
+   */
+  id: string;
+
+  /**
+   * Whether the link opens another website.
+   * @optional
+   */
+  isExternal?: boolean;
+
+  /**
+   * The link label.
+   */
+  label: string;
+};
 
 export type TFooterConfig = {
   /**
-   * The icons to display in the footer.
+   * The links to display in the footer.
    */
-  icons?: { icon: TIconLinkProps; id: string }[];
+  links: TFooterLink[];
 
   /**
    * The name to display in the footer,
@@ -20,15 +40,20 @@ export type TFooterConfig = {
 };
 
 export const footerConfig: TFooterConfig = {
-  icons: [
+  links: [
     {
-      icon: {
-        ariaLabel: "GitHub Page",
-        href: baseConfig.github,
-        iconName: "IoLogoGithub",
-      },
+      href: baseConfig.github,
       id: nanoid(),
+      isExternal: true,
+      label: "GitHub",
     },
+    {
+      href: baseConfig.linkedin,
+      id: nanoid(),
+      isExternal: true,
+      label: "LinkedIn",
+    },
+    { href: "#", id: nanoid(), label: "Back to top" },
   ],
-  name: "André Pacheco",
+  name: baseConfig.name,
 };

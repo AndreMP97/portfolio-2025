@@ -2,11 +2,14 @@
 import { motion } from "framer-motion";
 
 // Components
+import { ButtonLink } from "components/buttonLink";
 import { Tag } from "components/tag";
 
 // Constants
 import { projectCardAnimations } from "./constants";
-import { useSectionInView } from "hooks/useSectionInView";
+
+// Hooks
+import { useProjectCard } from "./useProjectCard";
 
 export type TProjectCardProps = {
   /**
@@ -20,9 +23,22 @@ export type TProjectCardProps = {
   image: string;
 
   /**
+   * The project card image alternative text
+   */
+  imageAlt: string;
+
+  /**
+   * The project card link
+   */
+  link: {
+    href: string;
+    label: string;
+  };
+
+  /**
    * The project card tags
    */
-  tags?: {
+  tags: {
     description: string;
     id: string;
   }[];
@@ -31,72 +47,87 @@ export type TProjectCardProps = {
    * The project card title
    */
   title: string;
-
-  /**
-   * The project card url
-   */
-  url?: string;
 };
 
 export const ProjectCard: React.FC<TProjectCardProps> = ({
   description,
   image,
-  url,
+  imageAlt,
+  link,
   tags,
   title,
 }) => {
-  const { ref: imageRef, motionProps: imageMotionProps } =
-    useSectionInView<HTMLImageElement>();
-  const { ref: contentRef, motionProps: contentMotion } = useSectionInView();
-
-  const Wrapper = url != null ? "a" : "div";
+  const {
+    handlePointerLeave,
+    handlePointerMove,
+    light,
+    motionProps,
+    ref,
+    rotateX,
+    rotateY,
+  } = useProjectCard();
 
   return (
-    <Wrapper
-      {...(url != null
-        ? { href: url, rel: "noopener noreferrer", target: "_blank" }
-        : {})}
-      className="group focus-ring-lg flex flex-col gap-4"
+    <motion.li
+      ref={ref}
+      variants={projectCardAnimations.container}
+      {...motionProps}
     >
-      <motion.img
-        ref={imageRef}
-        variants={projectCardAnimations.image}
-        {...imageMotionProps}
-        className="aspect-video w-full transform overflow-hidden rounded-lg bg-cover bg-center bg-no-repeat shadow-lg transition-transform duration-300 group-hover:scale-105"
-        src={image}
-        alt={title}
-      />
-
-      <motion.div
-        ref={contentRef}
-        variants={projectCardAnimations.content}
-        {...contentMotion}
-        className="flex flex-col gap-2"
+      <motion.article
+        onPointerLeave={handlePointerLeave}
+        onPointerMove={handlePointerMove}
+        style={{ rotateX, rotateY, transformPerspective: 1100 }}
+        className="group border-charcoal-navy bg-midnight-navy hover:border-aqua-mint focus-within:border-aqua-mint relative flex h-full flex-col overflow-hidden rounded-2xl border transition-[border-color,box-shadow,translate] duration-350 ease-out hover:shadow-[0_24px_44px_#0007,0_0_34px_#64ffda1f] motion-safe:focus-within:-translate-y-2 motion-safe:hover:-translate-y-2"
       >
-        <motion.h3
-          variants={projectCardAnimations.title}
-          className="group-hover:text-aqua-mint text-xl leading-normal font-semibold text-white"
+        <motion.div
+          variants={projectCardAnimations.image}
+          className="overflow-hidden"
         >
-          {title}
-        </motion.h3>
-        <motion.p
-          variants={projectCardAnimations.description}
-          className="text-lavender-blue mt-2 text-base leading-relaxed font-normal"
-        >
-          {description}
-        </motion.p>
+          <img
+            className="aspect-video w-full object-cover transition-[scale] duration-800 ease-out motion-safe:group-focus-within:scale-108 motion-safe:group-hover:scale-108"
+            src={image}
+            alt={imageAlt}
+          />
+        </motion.div>
 
-        {!!tags && (
-          <motion.div
-            variants={projectCardAnimations.tags}
-            className="flex flex-wrap gap-2"
-          >
-            {tags.map(({ id, description }) => (
-              <Tag key={id} description={description} />
+        <div className="flex flex-1 flex-col p-5 md:p-6.5">
+          <h3 className="group-hover:text-aqua-mint mb-2.5 text-2xl leading-tight font-bold tracking-tight text-white transition-colors duration-300">
+            {title}
+          </h3>
+          <p className="text-[17px] leading-[1.6]">{description}</p>
+
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {tags.map(({ id, description }, index) => (
+              <li
+                key={id}
+                className="ease-spring transition-[translate] duration-350 motion-safe:group-hover:-translate-y-[3px]"
+                style={{ transitionDelay: `${index * 60}ms` }}
+              >
+                <Tag description={description} />
+              </li>
             ))}
-          </motion.div>
-        )}
-      </motion.div>
-    </Wrapper>
+          </ul>
+
+          <div className="mt-auto pt-5.5">
+            <ButtonLink
+              className="group-hover:bg-aqua-mint group-hover:text-navy-blue motion-safe:group-hover:[&_svg]:animate-arrow-launch font-semibold"
+              href={link.href}
+              id={link.label}
+              isExternal
+              label={link.label}
+              rightIcon="IoArrowUpRight"
+              size="sm"
+            />
+          </div>
+        </div>
+
+        {/* Light that follows the mouse */}
+        <motion.span
+          aria-hidden="true"
+          style={{ background: light }}
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        />
+      </motion.article>
+    </motion.li>
   );
 };
