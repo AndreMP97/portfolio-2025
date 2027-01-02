@@ -1,28 +1,46 @@
 // Framer-motion
-import { animate, Transition, useReducedMotion } from "framer-motion";
+import { animate, useReducedMotion } from "framer-motion";
 
 // React
-import { MouseEvent } from "react";
+import { useEffect } from "react";
 
-// Presses the element and lets it bounce back
-const bounceKeyframes = { scale: [1, 0.8, 1.16, 0.95, 1] };
-const bounceTransition: Transition = { duration: 0.5, ease: "easeOut" };
+const CLICKABLE_SELECTOR = "a, button";
+
+// Part of a clickable element that bounces, when it isn't all of it
+const TARGET_SELECTOR = ".click-target";
+
+// The bounce moves about the same distance in small and big elements
+const BOUNCE_DISTANCE = 16;
+const MAX_BOUNCE = 0.2;
 
 /**
- * Generic hook to bounce the first child of a link when it's clicked.
- *
- * The link itself stays still, so what is positioned inside it doesn't move.
+ * Bounces every link and button of the page when they are clicked.
  */
 export const useClickAnimation = () => {
   const shouldReduceMotion = useReducedMotion() === true;
 
-  const animateClick = (event: MouseEvent<HTMLElement>) => {
-    const { firstElementChild } = event.currentTarget;
+  useEffect(() => {
+    if (shouldReduceMotion) return;
 
-    if (shouldReduceMotion || firstElementChild == null) return;
+    const handleClick = ({ target }: MouseEvent) => {
+      if (!(target instanceof Element)) return;
 
-    animate(firstElementChild, bounceKeyframes, bounceTransition);
-  };
+      const clickable = target.closest(CLICKABLE_SELECTOR);
+      if (clickable == null) return;
 
-  return { animateClick };
+      const element = clickable.querySelector(TARGET_SELECTOR) ?? clickable;
+      const { width } = element.getBoundingClientRect();
+      const bounce = Math.min(BOUNCE_DISTANCE / width, MAX_BOUNCE);
+
+      animate(
+        element,
+        { scale: [1, 1 - bounce, 1 + bounce * 0.8, 1 - bounce * 0.25, 1] },
+        { duration: 0.5, ease: "easeOut" },
+      );
+    };
+
+    document.addEventListener("click", handleClick);
+
+    return () => document.removeEventListener("click", handleClick);
+  }, [shouldReduceMotion]);
 };

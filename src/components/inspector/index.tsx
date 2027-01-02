@@ -87,7 +87,7 @@ export const Inspector: React.FC<TInspectorProps> = ({
               tabIndex={isActive ? 0 : -1}
               type="button"
             >
-              {label}
+              <span className="click-target block">{label}</span>
               {isActive && (
                 <motion.span
                   layoutId={`${baseId}-underline`}
