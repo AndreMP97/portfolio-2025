@@ -19,7 +19,6 @@ type TAboutData = {
 export const aboutData: TAboutData = {
   paragraphs: [
     {
-      highlight: "inspected the elements of a website",
       id: nanoid(),
       paragraph:
         "I live in Portugal and enjoy creating applications that can be used by everyone on the internet. It started at a young age, when I inspected the elements of a website and ended up learning the basics of HTML and CSS.",

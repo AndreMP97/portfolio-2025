@@ -4,6 +4,9 @@ import { motion } from "framer-motion";
 // Constants
 import { navLinkTransition } from "./constants";
 
+// Hooks
+import { useClickAnimation } from "hooks/useClickAnimation";
+
 export type TNavLinkProps = {
   /**
    * The section id.
@@ -27,13 +30,16 @@ export const NavLink: React.FC<TNavLinkProps> = ({
   isActive = false,
   label,
 }) => {
+  const { animateClick } = useClickAnimation();
+
   return (
     <a
       aria-current={isActive ? "true" : undefined}
       className={`hover:text-aqua-mint focus-ring relative block px-3 py-2.5 text-lg leading-normal font-medium transition-colors ${isActive ? "text-aqua-mint" : "text-white"}`}
       href={`#${id}`}
+      onClick={animateClick}
     >
-      {label}
+      <span className="block">{label}</span>
       {isActive && (
         <motion.span
           layoutId="nav-link-underline"

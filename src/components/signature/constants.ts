@@ -1,5 +1,5 @@
 // Framer-motion
-import { Variants } from "framer-motion";
+import { Transition, Variants } from "framer-motion";
 
 interface ISignatureAnimations {
   path: Variants;
@@ -19,6 +19,12 @@ export const signaturePaths = [
   },
 ] as const;
 
+// The pen doesn't slow down between the letters, so they look like one stroke
+const letterTransitions: Transition[] = [
+  { delay: 0.05, duration: 0.65, ease: [0.4, 0, 0.8, 0.8] },
+  { delay: 0.45, duration: 0.8, ease: [0.2, 0.2, 0.4, 1] },
+];
+
 export const signatureAnimations: ISignatureAnimations = {
   path: {
     hidden: {
@@ -33,14 +39,10 @@ export const signatureAnimations: ISignatureAnimations = {
       pathLength: 1,
       stroke: "#ffffff",
       transition: {
-        fillOpacity: { delay: 0.95 + index * 0.15, duration: 0.35 },
-        opacity: { delay: 0.1 + index * 0.25, duration: 0.01 },
-        pathLength: {
-          delay: 0.1 + index * 0.25,
-          duration: 0.85,
-          ease: "easeInOut",
-        },
-        stroke: { delay: 0.95 + index * 0.15, duration: 0.35 },
+        fillOpacity: { delay: 1 + index * 0.15, duration: 0.35 },
+        opacity: { delay: letterTransitions[index].delay, duration: 0.01 },
+        pathLength: letterTransitions[index],
+        stroke: { delay: 1 + index * 0.15, duration: 0.35 },
       },
     }),
   },

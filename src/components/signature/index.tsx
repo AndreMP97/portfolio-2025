@@ -12,19 +12,26 @@ export type TSignatureProps = {
   className?: string;
 
   /**
-   * Whether the signature is drawn when it mounts.
+   * Whether the signature is drawn, instead of being there from the start.
    * @default false
    */
   isDrawn?: boolean;
+
+  /**
+   * Whether the drawing waits before it starts.
+   * @default false
+   */
+  isPaused?: boolean;
 };
 
 export const Signature: React.FC<TSignatureProps> = ({
   className = "",
   isDrawn = false,
+  isPaused = false,
 }) => {
   return (
     <motion.svg
-      animate="visible"
+      animate={isPaused ? "hidden" : "visible"}
       aria-hidden="true"
       className={`block overflow-visible ${className}`.trim()}
       initial={isDrawn ? "hidden" : false}
