@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
                 {...(isExternal === true
                   ? { rel: "noopener noreferrer", target: "_blank" }
                   : {})}
-                className="link-underline text-lavender-blue focus-ring block py-2.5 hover:text-white"
+                className="text-lavender-blue focus-ring after:bg-aqua-mint relative block py-2.5 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:transition-[scale] after:duration-300 hover:text-white hover:after:scale-x-100"
                 href={href}
               >
                 {label}

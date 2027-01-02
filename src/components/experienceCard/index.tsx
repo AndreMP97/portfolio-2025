@@ -152,7 +152,7 @@ export const ExperienceCard: React.FC<TExperienceCardProps> = ({
       <motion.article
         onPointerEnter={animateIcon}
         variants={experienceCardAnimations.card}
-        className={`group border-l-aqua-mint bg-midnight-navy hover:border-aqua-mint before:bg-aqua-mint/33 group-hover/item:before:bg-aqua-mint relative rounded-[10px] border border-l-2 p-4.5 shadow-[0_10px_18px_#0003] transition-colors duration-300 before:absolute before:top-[47px] before:right-full before:mr-0.5 before:hidden before:h-0.5 before:w-5.5 before:transition-colors md:px-7 md:py-6 md:before:block ${isCurrent ? "card-highlight border-aqua-mint/33" : "border-space-blue"}`}
+        className={`group border-l-aqua-mint bg-midnight-navy hover:border-aqua-mint before:bg-aqua-mint/33 group-hover/item:before:bg-aqua-mint relative rounded-[10px] border border-l-2 p-4.5 shadow-[0_10px_18px_#0003] transition-colors duration-300 before:absolute before:top-[47px] before:right-full before:mr-0.5 before:hidden before:h-0.5 before:w-5.5 before:transition-colors md:px-7 md:py-6 md:before:block ${isCurrent ? "border-aqua-mint/33 bg-linear-120/srgb from-[#153050]/53 to-transparent to-60%" : "border-space-blue"}`}
       >
         <div className="mb-3 flex flex-wrap items-center gap-3.5 md:mb-4 lg:min-h-12 lg:flex-nowrap lg:gap-4">
           <IconTile iconName="IoBriefcase" />

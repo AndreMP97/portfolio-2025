@@ -1,7 +1,11 @@
 // Components
 import { Icon } from "components/icon";
 import { IconTile } from "components/iconTile";
+import { Sheen } from "components/sheen";
 import { TagList } from "components/tagList";
+
+// Framer-motion
+import { motion } from "framer-motion";
 
 // Hooks
 import { useIconAnimation } from "hooks/useIconAnimation";
@@ -52,13 +56,14 @@ export const SkillCard: React.FC<TSkillCardProps> = ({
   const { animateIcon } = useIconAnimation(iconName);
 
   return (
-    <div
+    <motion.div
       className={`group border-space-blue bg-midnight-navy hover:border-aqua-mint relative flex h-full flex-col gap-3.5 overflow-hidden rounded-xl border shadow-[0_4px_8px_#0002] transition-[border-color,box-shadow,translate,scale] duration-350 md:gap-4 ${
         isFeatured
-          ? "card-highlight p-5 motion-safe:hover:scale-[1.02] md:p-7"
-          : "sheen p-4 hover:shadow-[0_16px_28px_#0006] motion-safe:hover:-translate-y-1.5 md:p-5.5"
+          ? "bg-linear-120/srgb from-[#153050]/53 to-transparent to-60% p-5 motion-safe:hover:scale-[1.02] md:p-7"
+          : "p-4 hover:shadow-[0_16px_28px_#0006] motion-safe:hover:-translate-y-1.5 md:p-5.5"
       }`}
       onPointerEnter={animateIcon}
+      whileHover="hover"
     >
       {isFeatured && (
         <span
@@ -88,6 +93,8 @@ export const SkillCard: React.FC<TSkillCardProps> = ({
         )}
         {!!tags && <TagList className="mt-3" tags={tags} />}
       </div>
-    </div>
+
+      {!isFeatured && <Sheen />}
+    </motion.div>
   );
 };

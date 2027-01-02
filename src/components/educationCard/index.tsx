@@ -91,7 +91,7 @@ export const EducationCard: React.FC<TEducationCardProps> = ({
       {...motionProps}
       onPointerEnter={animateIcon}
       variants={educationCardAnimations.container}
-      className="group card-highlight border-space-blue bg-midnight-navy hover:border-aqua-mint relative flex flex-col gap-4 overflow-hidden rounded-xl border px-5 py-5.5 transition-colors duration-300 md:flex-row md:gap-6 md:p-7.5"
+      className="group border-space-blue bg-midnight-navy hover:border-aqua-mint relative flex flex-col gap-4 overflow-hidden rounded-xl border bg-linear-120/srgb from-[#153050]/53 to-transparent to-60% px-5 py-5.5 transition-colors duration-300 md:flex-row md:gap-6 md:p-7.5"
     >
       <span
         aria-hidden="true"

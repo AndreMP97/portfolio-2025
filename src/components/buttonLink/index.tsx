@@ -1,5 +1,9 @@
 // Components
 import { Icon } from "components/icon";
+import { Sheen } from "components/sheen";
+
+// Framer-motion
+import { motion } from "framer-motion";
 
 // Types
 import { TIconName } from "components/icon/types";
@@ -82,7 +86,7 @@ const buttonLinkSizes = {
 
 const buttonLinkVariants = {
   filled:
-    "sheen bg-aqua-mint text-navy-blue font-semibold [--sheen-color:#ffffff8c] hover:bg-[#9dffe8]",
+    "relative overflow-hidden bg-aqua-mint text-navy-blue font-semibold hover:bg-[#9dffe8]",
   outline:
     "text-aqua-mint hover:bg-bright-aqua hover:text-navy-blue font-medium",
 } as const;
@@ -104,16 +108,18 @@ export const ButtonLink: React.FC<TButtonLinkProps> = ({
   variant = "outline",
 }) => {
   return (
-    <a
+    <motion.a
       {...(isExternal ? { rel: "noopener noreferrer", target: "_blank" } : {})}
       aria-label={ariaLabel}
       className={`border-aqua-mint focus-ring inline-flex items-center justify-center gap-3 rounded-md border leading-normal transition-[background-color,color,translate,scale] duration-200 active:scale-[0.97] motion-safe:hover:-translate-y-0.5 ${isIconOnly ? "w-13.5" : "px-4 md:px-6"} ${buttonLinkSizes[size]} ${buttonLinkVariants[variant]} ${className}`.trim()}
       href={href}
       onClick={onClick}
+      whileHover="hover"
     >
       {leftIcon && <Icon iconName={leftIcon} size={22} />}
       <span className={isIconOnly ? "sr-only" : undefined}>{label}</span>
       {rightIcon && <Icon iconName={rightIcon} size={15} />}
-    </a>
+      {variant === "filled" && <Sheen className="via-white/55" />}
+    </motion.a>
   );
 };

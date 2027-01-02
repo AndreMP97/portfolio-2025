@@ -27,22 +27,9 @@
   --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.5);
 }
 
-@layer base {
-  html {
-    @apply bg-navy-blue scrollbar-track-navy-blue scrollbar-thumb-lavender-blue scrollbar-thin;
-    color-scheme: dark;
-    scroll-padding-top: 104px;
-  }
-}
-
 @layer components {
   .container-layout {
     @apply mx-auto w-full max-w-[1160px] px-5;
-  }
-
-  /* Soft light on the top left corner of a card */
-  .card-highlight {
-    background-image: linear-gradient(120deg, #15305088, transparent 60%);
   }
 
   .focus-ring,
@@ -63,50 +50,11 @@
     @apply rounded-full outline-2 outline-offset-4;
   }
 
-  /* Light that sweeps across an element on hover */
-  .sheen {
-    @apply relative isolate overflow-hidden;
-  }
-
-  .sheen::after {
-    @apply pointer-events-none absolute inset-0 -translate-x-[110%];
-    background: linear-gradient(
-      110deg,
-      transparent 35%,
-      var(--sheen-color, #64ffda26) 50%,
-      transparent 65%
-    );
-    content: "";
-  }
-
-  .sheen:hover::after {
-    @apply motion-safe:translate-x-[110%] motion-safe:transition-transform motion-safe:duration-900;
-  }
-
-  /* Underline that grows from the left on hover */
-  .link-underline {
-    background: linear-gradient(var(--color-aqua-mint), var(--color-aqua-mint))
-      no-repeat 0 calc(100% - 8px) / 0 2px;
-    transition:
-      background-size 0.3s,
-      color 0.2s;
-  }
-
-  .link-underline:hover {
-    background-size: 100% 2px;
-  }
-
   .z-loader {
     z-index: 9999;
   }
 
   .z-navbar {
     z-index: 1000;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
   }
 }
