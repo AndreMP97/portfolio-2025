@@ -6,10 +6,10 @@ import { HomePage } from "layout/homePage";
 import { NotFoundPage } from "layout/notFoundPage";
 
 // The website has a single page, so any other path doesn't exist
-const HOME_PATHS = ["/", "/index.html"];
+const HOME_PATHS = new Set(["/", "/index.html"]);
 
 const App = () => {
-  const isHomePage = HOME_PATHS.includes(window.location.pathname);
+  const isHomePage = HOME_PATHS.has(window.location.pathname);
 
   return (
     <MotionConfig reducedMotion="user">
